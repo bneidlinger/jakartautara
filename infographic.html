@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Curated World: An Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .energetic-bg-dark { background-color: #6A4A3C; }
+        .energetic-bg-light { background-color: #EDC951; }
+        .energetic-text-accent1 { color: #00A0B0; }
+        .energetic-text-accent2 { color: #CC333F; }
+        .energetic-text-accent3 { color: #EB6841; }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="text-center py-12 px-4 energetic-bg-dark text-white">
+        <h1 class="text-4xl md:text-6xl font-black tracking-tight energetic-text-accent1">A CURATED WORLD</h1>
+        <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-gray-200">An interactive exploration of the stories behind a personal collection of global artifacts.</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section class="card text-center">
+            <h2 class="text-2xl font-bold mb-2">A Collection of Continents</h2>
+            <p class="max-w-2xl mx-auto mb-6 text-gray-600">This display is a microcosm of global culture, bringing together objects from at least three continents, representing diverse histories, beliefs, and artistic traditions.</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="energetic-bg-light p-4 rounded-lg">
+                    <div class="text-4xl font-bold energetic-text-accent2">5+</div>
+                    <div class="text-sm font-semibold energetic-text-dark">Countries Represented</div>
+                </div>
+                <div class="energetic-bg-light p-4 rounded-lg">
+                    <div class="text-4xl font-bold energetic-text-accent2">3</div>
+                    <div class="text-sm font-semibold energetic-text-dark">Major Religions</div>
+                </div>
+                <div class="energetic-bg-light p-4 rounded-lg">
+                    <div class="text-4xl font-bold energetic-text-accent2">100s</div>
+                    <div class="text-sm font-semibold energetic-text-dark">Years of History</div>
+                </div>
+                <div class="energetic-bg-light p-4 rounded-lg">
+                    <div class="text-4xl font-bold energetic-text-accent2">2</div>
+                    <div class="text-sm font-semibold energetic-text-dark">UNESCO Heritage Sites</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="modern-shelf" class="card">
+            <h2 class="text-3xl font-bold text-center mb-2 energetic-text-accent1">The Modern Shelf</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">This section explores the blend of global branding and personal travel mementos, where a bottle of Scotch tells a story of cultural marketing and a postcard evokes a poetic landscape.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Johnnie Walker: A Tale of Two Labels</h3>
+                    <p class="mb-4 text-gray-600">The two limited-edition bottles showcase distinct marketing strategies. The Red Label 'Icons 2.0' targets a broad, modern audience with vibrant design, while the Black Label 'Bold Steps' engages a specific cultural community through a meaningful partnership, celebrating British South Asian creativity.</p>
+                    <div class="chart-container">
+                        <canvas id="whiskyChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Postcard from "Heaven on Earth"</h3>
+                    <p class="mb-4 text-gray-600">The postcard from Hangzhou, China, captures scenes from the West Lake, a UNESCO World Heritage site. It specifically highlights two of the "Ten Scenes of West Lake," a list standardized by the Kangxi Emperor in 1699.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                            <span class="text-4xl mr-4">🌉</span>
+                            <div>
+                                <h4 class="font-bold">Spring Dawn at Su Causeway</h4>
+                                <p class="text-sm text-gray-600">A nearly 3km causeway built in the 11th century, famed for its willows and peach blossoms.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                            <span class="text-4xl mr-4">🌕</span>
+                            <div>
+                                <h4 class="font-bold">Three Ponds Mirroring the Moon</h4>
+                                <p class="text-sm text-gray-600">An islet with three stone pagodas that create magical moon reflections during festivals. This scene is featured on the 1 Yuan banknote.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="wayang-golek" class="card">
+            <h2 class="text-3xl font-bold text-center mb-2 energetic-text-accent2">The Performer: Wayang Golek</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">The striking puppet is a *Wayang Golek* from West Java, Indonesia. This art form, recognized by UNESCO, is a complex tradition blending storytelling, music, and philosophy, often performed all night to mark significant life events.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Anatomy of a Character</h3>
+                    <p class="mb-4 text-gray-600">Characters are instantly recognizable by their physical features. The puppet in the collection is a refined (*alus*) hero, signified by its white face and downcast eyes, denoting humility and self-control. The unique two-faced headdress suggests a character of profound duality and complexity.</p>
+                    <div class="chart-container">
+                        <canvas id="wayangArchetypeChart"></canvas>
+                    </div>
+                </div>
+                <div class="w-full">
+                    <h3 class="text-xl font-bold mb-4 text-center md:text-left">Character Archetype Flowchart</h3>
+                    <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg">
+                        <div class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full font-semibold">Wayang Golek Puppet</div>
+                        <div class="w-px h-8 bg-gray-300"></div>
+                        <div class="flex justify-around w-full">
+                            <div class="flex flex-col items-center text-center w-1/3">
+                                <div class="w-full h-px bg-gray-300"></div>
+                                <div class="w-px h-4 bg-gray-300"></div>
+                                <div class="px-3 py-1 border-2 border-green-400 text-green-700 rounded-lg">
+                                    <h4 class="font-bold">Refined (Alus)</h4>
+                                    <p class="text-xs">White Face, Bowed Head. (Hero)</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-center text-center w-1/3">
+                                <div class="w-full h-px bg-gray-300"></div>
+                                <div class="w-px h-4 bg-gray-300"></div>
+                                <div class="px-3 py-1 border-2 border-orange-400 text-orange-700 rounded-lg">
+                                    <h4 class="font-bold">Strong (Gagah)</h4>
+                                    <p class="text-xs">Pink/Blue Face, Bulging Eyes. (Warrior)</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-center text-center w-1/3">
+                                <div class="w-full h-px bg-gray-300"></div>
+                                <div class="w-px h-4 bg-gray-300"></div>
+                                <div class="px-3 py-1 border-2 border-red-500 text-red-700 rounded-lg">
+                                    <h4 class="font-bold">Coarse (Kasar)</h4>
+                                    <p class="text-xs">Red Face, Fangs. (Demon)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sacred-tableau" class="card">
+            <h2 class="text-3xl font-bold text-center mb-2 energetic-text-accent3">The Sacred Tableau</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">The tabletop display is a personal shrine, harmoniously blending symbols of faith, fortune, and mindfulness from different corners of the world.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">A Global Nativity</h3>
+                    <p class="mb-4 text-gray-600">The Christian Nativity scene is a tradition with global variations. While this set is Western in style, cultures worldwide interpret the scene using their own artistic lenses, from Italian *presepi* to Filipino *belen* and Pueblo Indian *nacimientos*.</p>
+                    <div class="chart-container">
+                        <canvas id="nativityChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Guardians of the Home</h3>
+                    <p class="mb-4 text-gray-600">The central Nativity is flanked by protective figures from Asian traditions. Thai elephants offer strength and wisdom, while the Chinese deity Cai Shen invites wealth and prosperity, creating a syncretic tableau of blessing.</p>
+                    <div class="relative h-64 flex items-center justify-center">
+                        <div class="absolute w-32 h-32 bg-blue-200 rounded-full flex items-center justify-center text-center p-2" style="top: 10%; left: 25%;">
+                            <span class="font-bold text-blue-800">🐘 Thai Elephants (Strength, Wisdom)</span>
+                        </div>
+                        <div class="absolute w-32 h-32 bg-red-200 rounded-full flex items-center justify-center text-center p-2" style="top: 10%; right: 25%;">
+                             <span class="font-bold text-red-800">💰 Cai Shen (Wealth, Fortune)</span>
+                        </div>
+                         <div class="absolute w-32 h-32 bg-yellow-200 rounded-full flex items-center justify-center text-center p-2" style="bottom: 10%; left: 40%; transform: translateX(-50%);">
+                            <span class="font-bold text-yellow-800">✝️ Nativity (Faith, Humility)</span>
+                        </div>
+                        <div class="absolute text-2xl font-black energetic-text-accent1 z-10">Protection & Blessing</div>
+                    </div>
+                </div>
+            </div>
+             <div class="mt-12 pt-8 border-t">
+                <h3 class="text-2xl font-bold text-center mb-4">The Art of the Miniature</h3>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">Two forms of Chinese miniature art highlight an aesthetic of introspection and craftsmanship: the Gongfu tea ceremony and Hediāo fruit pit carving.</p>
+                <div class="chart-container">
+                    <canvas id="miniatureArtChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 px-4 energetic-bg-dark text-gray-300">
+        <p class="font-bold">A World in One Room</p>
+        <p class="text-sm max-w-2xl mx-auto">This collection is a modern "cabinet of curiosities," where every object, from a branded bottle to a sacred bead, weaves a rich, personal narrative of global culture and history.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const energeticPalette = {
+                blue: '#00A0B0',
+                brown: '#6A4A3C',
+                red: '#CC333F',
+                orange: '#EB6841',
+                yellow: '#EDC951',
+                white: '#FFFFFF'
+            };
+
+            function wrapLabel(str, maxWidth) {
+                if (str.length <= maxWidth) {
+                    return str;
+                }
+                const words = str.split(' ');
+                let lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + word).length > maxWidth) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                }
+                lines.push(currentLine.trim());
+                return lines;
+            }
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            const defaultChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#4A5568'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: { color: '#4A5568' },
+                        grid: { color: '#E2E8F0' }
+                    },
+                    x: {
+                        ticks: { color: '#4A5568' },
+                        grid: { display: false }
+                    }
+                }
+            };
+
+            const whiskyCtx = document.getElementById('whiskyChart');
+            if(whiskyCtx) {
+                new Chart(whiskyCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Min. Age (Years)', 'Number of Whiskies'],
+                        datasets: [{
+                            label: 'Red Label',
+                            data: [3, 35],
+                            backgroundColor: energeticPalette.red,
+                            borderColor: energeticPalette.red,
+                            borderWidth: 1
+                        }, {
+                            label: 'Black Label',
+                            data: [12, 40],
+                            backgroundColor: energeticPalette.blue,
+                            borderColor: energeticPalette.blue,
+                            borderWidth: 1
+                        }]
+                    },
+                    options: { ...defaultChartOptions, indexAxis: 'y' }
+                });
+            }
+
+            const wayangArchetypeCtx = document.getElementById('wayangArchetypeChart');
+            if(wayangArchetypeCtx) {
+                new Chart(wayangArchetypeCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Storytelling (Epics)', 'Music (Gamelan)', 'Philosophy & Morals', 'Ritual & Blessing'],
+                        datasets: [{
+                            label: 'Elements of Wayang Golek',
+                            data: [35, 25, 25, 15],
+                            backgroundColor: [
+                                energeticPalette.blue,
+                                energeticPalette.orange,
+                                energeticPalette.yellow,
+                                energeticPalette.red
+                            ],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                         plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: { color: '#4A5568' }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: tooltipTitleCallback
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const nativityCtx = document.getElementById('nativityChart');
+            if(nativityCtx) {
+                new Chart(nativityCtx, {
+                    type: 'bubble',
+                    data: {
+                        datasets: [{
+                            label: 'Italy (Presepi)',
+                            data: [{x: 20, y: 30, r: 25}],
+                            backgroundColor: energeticPalette.red
+                        }, {
+                            label: 'Germany (Wood-carved)',
+                            data: [{x: 40, y: 60, r: 20}],
+                            backgroundColor: energeticPalette.blue
+                        }, {
+                            label: 'Philippines (Belen)',
+                            data: [{x: 70, y: 70, r: 18}],
+                            backgroundColor: energeticPalette.yellow
+                        }, {
+                            label: 'Mexico (Ceramic Folk Art)',
+                            data: [{x: 80, y: 20, r: 22}],
+                            backgroundColor: energeticPalette.orange
+                        }, {
+                            label: 'Pueblo Indian (Nacimientos)',
+                            data: [{x: 50, y: 40, r: 15}],
+                            backgroundColor: energeticPalette.brown
+                        }]
+                    },
+                    options: {
+                         responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { display: false },
+                            x: { display: false }
+                        }
+                    }
+                });
+            }
+            
+            const miniatureArtCtx = document.getElementById('miniatureArtChart');
+            if(miniatureArtCtx) {
+                const labels = [
+                    'Required Skill', 
+                    'Patience', 
+                    'Social Function', 
+                    'Intricacy', 
+                    'Historical Depth',
+                    wrapLabel('Literati Tradition', 16)
+                ];
+                new Chart(miniatureArtCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Gongfu Cha (Tea Ceremony)',
+                            data: [7, 8, 9, 6, 8, 9],
+                            fill: true,
+                            backgroundColor: 'rgba(235, 104, 65, 0.2)',
+                            borderColor: energeticPalette.orange,
+                            pointBackgroundColor: energeticPalette.orange,
+                        }, {
+                            label: 'Hediāo (Pit Carving)',
+                            data: [10, 10, 4, 10, 9, 8],
+                            fill: true,
+                            backgroundColor: 'rgba(0, 160, 176, 0.2)',
+                            borderColor: energeticPalette.blue,
+                            pointBackgroundColor: energeticPalette.blue,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: { color: '#4A5568' }
+                            },
+                           tooltip: {
+                                callbacks: {
+                                    title: tooltipTitleCallback
+                                }
+                            }
+                        },
+                        scales: {
+                            r: {
+                                angleLines: { color: '#E2E8F0' },
+                                grid: { color: '#E2E8F0' },
+                                pointLabels: { 
+                                    color: '#4A5568',
+                                    font: {
+                                        size: 12
+                                    }
+                                },
+                                ticks: {
+                                    backdropColor: 'rgba(255, 255, 255, 0.75)',
+                                    color: '#6A4A3C'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>

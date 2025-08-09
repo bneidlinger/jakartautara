@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nativity & Ceramics - Hendri's Artifacts</title>
+  <style>
+    :root {
+      --jakarta-red: #e63946;
+      --batik-blue: #1d3557;
+      --gold: #f4a261;
+      --sage: #2a9d8f;
+      --cream: #f1faee;
+      --shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: linear-gradient(135deg, var(--cream) 0%, #fff 100%);
+      min-height: 100vh;
+      color: var(--batik-blue);
+    }
+
+    .back-nav {
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      z-index: 100;
+      background: white;
+      border: 2px solid var(--batik-blue);
+      padding: 0.7rem 1.2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      color: var(--batik-blue);
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .back-nav:hover {
+      background: var(--batik-blue);
+      color: white;
+      transform: translateX(-5px);
+    }
+
+    .language-toggle {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      z-index: 100;
+      background: white;
+      border: 2px solid var(--batik-blue);
+      padding: 0.7rem 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .language-toggle:hover {
+      background: var(--batik-blue);
+      color: white;
+    }
+
+    .hero-section {
+      position: relative;
+      height: 70vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(42,157,143,0.9), rgba(29,53,87,0.8));
+    }
+
+    .hero-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.3;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: white;
+      padding: 2rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 1rem;
+      font-weight: 300;
+      letter-spacing: -1px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    .content-wrapper {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .image-showcase {
+      position: relative;
+    }
+
+    .main-image {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .zoom-indicator {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      background: rgba(255,255,255,0.9);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .detail-info {
+      padding: 2rem 0;
+    }
+
+    .detail-header {
+      margin-bottom: 2rem;
+    }
+
+    .detail-title {
+      font-size: 2.5rem;
+      color: var(--batik-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-origin {
+      color: var(--jakarta-red);
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .detail-story {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #495057;
+      margin: 2rem 0;
+    }
+
+    .ceramics-grid {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      margin: 2rem 0;
+    }
+
+    .ceramics-grid h3 {
+      color: var(--batik-blue);
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .ceramic-items {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .ceramic-item {
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(241,250,238,1), rgba(255,255,255,1));
+      border-radius: 10px;
+      border-left: 4px solid var(--sage);
+      transition: transform 0.3s ease;
+    }
+
+    .ceramic-item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .ceramic-name {
+      font-weight: bold;
+      color: var(--sage);
+      margin-bottom: 0.5rem;
+    }
+
+    .ceramic-desc {
+      color: #6c757d;
+      font-size: 0.9rem;
+    }
+
+    .cultural-context {
+      background: var(--batik-blue);
+      color: white;
+      padding: 3rem;
+      border-radius: 20px;
+      margin: 3rem 0;
+    }
+
+    .cultural-context h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .cultural-context p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    .navigation-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4rem 0 2rem;
+      padding: 2rem 0;
+      border-top: 2px solid #e9ecef;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--batik-blue);
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--jakarta-red);
+      transform: translateX(5px);
+    }
+
+    .nav-link.prev:hover {
+      transform: translateX(-5px);
+    }
+
+    @media (max-width: 768px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .ceramic-items {
+        grid-template-columns: 1fr;
+      }
+
+      .back-nav {
+        top: 1rem;
+        left: 1rem;
+      }
+
+      .language-toggle {
+        top: 1rem;
+        right: 1rem;
+      }
+
+      .hero-section {
+        height: 50vh;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .audio-control {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 100;
+      background: var(--batik-blue);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .audio-control:hover {
+      background: var(--gold);
+      transform: scale(1.1);
+    }
+
+    .audio-control.playing {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0.7); }
+      70% { box-shadow: 0 0 0 20px rgba(244, 162, 97, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0); }
+    }
+
+    .audio-prompt {
+      position: fixed;
+      bottom: 100px;
+      right: 2rem;
+      background: var(--batik-blue);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      z-index: 99;
+      animation: slideIn 0.5s ease forwards, bounce 1s ease-in-out 1s infinite;
+      max-width: 250px;
+      font-size: 0.9rem;
+    }
+
+    .audio-prompt::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      right: 30px;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid var(--batik-blue);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .audio-prompt.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-nav">← <span data-lang="back">Back</span></a>
+  
+  <button class="language-toggle" onclick="toggleLanguage()">
+    <span id="langToggle">🇮🇩 ID</span>
+  </button>
+
+  <button class="audio-control" id="audioToggle" title="Play Peaceful Music">
+    🎵
+  </button>
+
+  <div class="audio-prompt" id="audioPrompt">
+    🎶 Click for peaceful ambient music
+  </div>
+
+  <audio id="backgroundAudio" loop preload="auto">
+    <source src="music/nativity.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <section class="hero-section">
+    <img src="images/nativity.jpeg" alt="Nativity & Ceramics" class="hero-image">
+    <div class="hero-content">
+      <h1 class="hero-title" data-lang="hero-title">Nativity & Ceramics</h1>
+      <p class="hero-subtitle" data-lang="hero-subtitle">Mixed ceramic and decorative collection</p>
+    </div>
+  </section>
+
+  <div class="content-wrapper">
+    <div class="detail-grid">
+      <div class="image-showcase">
+        <img src="images/nativity.jpeg" alt="Nativity & Ceramics detail" class="main-image">
+        <div class="zoom-indicator" data-lang="zoom">🔍 Click to zoom</div>
+      </div>
+
+      <div class="detail-info animate-in">
+        <div class="detail-header">
+          <h2 class="detail-title" data-lang="title">Nativity & Ceramics</h2>
+          <p class="detail-origin" data-lang="origin">Mixed Collection</p>
+        </div>
+
+        <div class="detail-story" data-lang="story">
+          A collection featuring a nativity scene alongside miniature ceramic tea sets and carved decorative pieces. 
+          This display represents the diverse cultural and religious influences found in Jakarta, where different 
+          traditions and artistic styles coexist.
+        </div>
+
+        <div class="ceramics-grid">
+          <h3 data-lang="pieces">Items in Display</h3>
+          <div class="ceramic-items">
+            <div class="ceramic-item">
+              <div class="ceramic-name" data-lang="piece1">Nativity Scene</div>
+              <div class="ceramic-desc" data-lang="piece1-desc">Traditional Christian nativity figurines</div>
+            </div>
+            <div class="ceramic-item">
+              <div class="ceramic-name" data-lang="piece2">Miniature Tea Sets</div>
+              <div class="ceramic-desc" data-lang="piece2-desc">Small decorative ceramic tea service pieces</div>
+            </div>
+            <div class="ceramic-item">
+              <div class="ceramic-name" data-lang="piece3">Carved Figurines</div>
+              <div class="ceramic-desc" data-lang="piece3-desc">Wooden carved decorative figures</div>
+            </div>
+            <div class="ceramic-item">
+              <div class="ceramic-name" data-lang="piece4">Ceramic Vessels</div>
+              <div class="ceramic-desc" data-lang="piece4-desc">Various small ceramic containers and bowls</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cultural-context">
+      <h3 data-lang="cultural-title">Religious Diversity in Jakarta</h3>
+      <p data-lang="cultural-text">
+        Jakarta is home to Indonesia's six officially recognized religions: Islam, Protestantism, Catholicism, 
+        Hinduism, Buddhism, and Confucianism. This religious diversity is reflected in the city's architecture, 
+        art, and daily life, where mosques, churches, temples, and shrines often exist within the same neighborhoods, 
+        representing centuries of cultural exchange and coexistence.
+      </p>
+    </div>
+
+    <nav class="navigation-footer">
+      <a href="wayang.html" class="nav-link prev">
+        <span>←</span>
+        <span data-lang="nav-prev">Previous: Wayang Puppets</span>
+      </a>
+      <a href="index.html" class="nav-link">
+        <span data-lang="nav-home">Back to Collection</span>
+        <span>🏠</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    // Audio control
+    let audioPlaying = false;
+    const audioToggle = document.getElementById('audioToggle');
+    const backgroundAudio = document.getElementById('backgroundAudio');
+    const audioPrompt = document.getElementById('audioPrompt');
+    
+    // Set volume to a comfortable level
+    backgroundAudio.volume = 0.6;
+    
+    function startMusic() {
+      backgroundAudio.play().then(() => {
+        audioToggle.classList.add('playing');
+        audioToggle.innerHTML = '⏸';
+        audioToggle.title = 'Pause Music';
+        audioPlaying = true;
+        // Hide the prompt
+        audioPrompt.classList.add('hidden');
+      }).catch(error => {
+        console.log('Audio playback failed:', error);
+      });
+    }
+    
+    function stopMusic() {
+      backgroundAudio.pause();
+      audioToggle.classList.remove('playing');
+      audioToggle.innerHTML = '🎵';
+      audioToggle.title = 'Play Peaceful Music';
+      audioPlaying = false;
+    }
+    
+    // Only start music when explicitly clicking the button
+    audioToggle.addEventListener('click', function() {
+      if (!audioPlaying) {
+        startMusic();
+      } else {
+        stopMusic();
+      }
+    });
+    
+    // Make the prompt clickable too
+    audioPrompt.addEventListener('click', function() {
+      startMusic();
+    });
+    
+    // Hide prompt after 15 seconds
+    setTimeout(() => {
+      audioPrompt.classList.add('hidden');
+    }, 15000);
+    
+    // Fade in effect
+    backgroundAudio.addEventListener('play', function() {
+      backgroundAudio.volume = 0;
+      let fadeIn = setInterval(() => {
+        if (backgroundAudio.volume < 0.6) {
+          backgroundAudio.volume = Math.min(0.6, backgroundAudio.volume + 0.05);
+        } else {
+          clearInterval(fadeIn);
+        }
+      }, 100);
+    });
+
+    // Language toggle
+    const translations = {
+      en: {
+        back: "Back",
+        "hero-title": "Nativity & Ceramics",
+        "hero-subtitle": "Mixed ceramic and decorative collection",
+        zoom: "🔍 Click to zoom",
+        title: "Nativity & Ceramics",
+        origin: "Mixed Collection",
+        story: "A collection featuring a nativity scene alongside miniature ceramic tea sets and carved decorative pieces. This display represents the diverse cultural and religious influences found in Jakarta, where different traditions and artistic styles coexist.",
+        pieces: "Items in Display",
+        piece1: "Nativity Scene",
+        "piece1-desc": "Traditional Christian nativity figurines",
+        piece2: "Miniature Tea Sets",
+        "piece2-desc": "Small decorative ceramic tea service pieces",
+        piece3: "Carved Figurines",
+        "piece3-desc": "Wooden carved decorative figures",
+        piece4: "Ceramic Vessels",
+        "piece4-desc": "Various small ceramic containers and bowls",
+        "cultural-title": "Religious Diversity in Jakarta",
+        "cultural-text": "Jakarta is home to Indonesia's six officially recognized religions: Islam, Protestantism, Catholicism, Hinduism, Buddhism, and Confucianism. This religious diversity is reflected in the city's architecture, art, and daily life, where mosques, churches, temples, and shrines often exist within the same neighborhoods, representing centuries of cultural exchange and coexistence.",
+        "nav-prev": "Previous: Wayang Puppets",
+        "nav-home": "Back to Collection"
+      },
+      id: {
+        back: "Kembali",
+        "hero-title": "Nativity & Keramik",
+        "hero-subtitle": "Koleksi keramik dan dekoratif campuran",
+        zoom: "🔍 Klik untuk zoom",
+        title: "Nativity & Keramik",
+        origin: "Koleksi Campuran",
+        story: "Koleksi yang menampilkan adegan kelahiran Yesus bersama set teh keramik miniatur dan potongan dekoratif ukiran. Pajangan ini mewakili pengaruh budaya dan agama yang beragam di Jakarta, di mana tradisi dan gaya artistik yang berbeda hidup berdampingan.",
+        pieces: "Item dalam Pajangan",
+        piece1: "Adegan Kelahiran",
+        "piece1-desc": "Patung kelahiran Yesus Kristen tradisional",
+        piece2: "Set Teh Miniatur",
+        "piece2-desc": "Potongan layanan teh keramik dekoratif kecil",
+        piece3: "Patung Ukiran",
+        "piece3-desc": "Figur dekoratif ukiran kayu",
+        piece4: "Wadah Keramik",
+        "piece4-desc": "Berbagai wadah dan mangkuk keramik kecil",
+        "cultural-title": "Keberagaman Agama di Jakarta",
+        "cultural-text": "Jakarta adalah rumah bagi enam agama yang diakui secara resmi di Indonesia: Islam, Protestan, Katolik, Hindu, Buddha, dan Konghucu. Keberagaman agama ini tercermin dalam arsitektur, seni, dan kehidupan sehari-hari kota, di mana masjid, gereja, pura, dan kuil sering berada dalam lingkungan yang sama, mewakili berabad-abad pertukaran budaya dan koeksistensi.",
+        "nav-prev": "Sebelumnya: Wayang Kulit",
+        "nav-home": "Kembali ke Koleksi"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'id' : 'en';
+      document.getElementById('langToggle').textContent = currentLang === 'en' ? '🇮🇩 ID' : '🇬🇧 EN';
+      updateLanguage();
+    }
+
+    function updateLanguage() {
+      document.querySelectorAll('[data-lang]').forEach(element => {
+        const key = element.getAttribute('data-lang');
+        if (translations[currentLang][key]) {
+          element.textContent = translations[currentLang][key];
+        }
+      });
+    }
+
+    // Add zoom functionality
+    document.querySelector('.main-image').addEventListener('click', function() {
+      this.style.transform = this.style.transform === 'scale(1.5)' ? 'scale(1)' : 'scale(1.5)';
+      this.style.cursor = this.style.transform === 'scale(1.5)' ? 'zoom-out' : 'zoom-in';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bar Shelf Collection - Hendri's Artifacts</title>
+  <style>
+    :root {
+      --jakarta-red: #e63946;
+      --batik-blue: #1d3557;
+      --gold: #f4a261;
+      --sage: #2a9d8f;
+      --cream: #f1faee;
+      --shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: linear-gradient(135deg, var(--cream) 0%, #fff 100%);
+      min-height: 100vh;
+      color: var(--batik-blue);
+    }
+
+    .back-nav {
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      z-index: 100;
+      background: white;
+      border: 2px solid var(--batik-blue);
+      padding: 0.7rem 1.2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      color: var(--batik-blue);
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .back-nav:hover {
+      background: var(--batik-blue);
+      color: white;
+      transform: translateX(-5px);
+    }
+
+    .language-toggle {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      z-index: 100;
+      background: white;
+      border: 2px solid var(--batik-blue);
+      padding: 0.7rem 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .language-toggle:hover {
+      background: var(--batik-blue);
+      color: white;
+    }
+
+    .hero-section {
+      position: relative;
+      height: 70vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(29,53,87,0.9), rgba(228,57,70,0.8));
+    }
+
+    .hero-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.3;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: white;
+      padding: 2rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 1rem;
+      font-weight: 300;
+      letter-spacing: -1px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    .content-wrapper {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .image-showcase {
+      position: relative;
+    }
+
+    .main-image {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .zoom-indicator {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      background: rgba(255,255,255,0.9);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .detail-info {
+      padding: 2rem 0;
+    }
+
+    .detail-header {
+      margin-bottom: 2rem;
+    }
+
+    .detail-title {
+      font-size: 2.5rem;
+      color: var(--batik-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-origin {
+      color: var(--jakarta-red);
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .detail-story {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #495057;
+      margin: 2rem 0;
+    }
+
+    .info-section {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      margin: 2rem 0;
+    }
+
+    .info-section h3 {
+      color: var(--batik-blue);
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-item {
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(244,162,97,0.05), rgba(42,157,143,0.05));
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .info-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .info-label {
+      font-weight: bold;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .info-value {
+      color: #6c757d;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .cultural-context {
+      background: var(--batik-blue);
+      color: white;
+      padding: 3rem;
+      border-radius: 20px;
+      margin: 3rem 0;
+      text-align: center;
+    }
+
+    .cultural-context h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cultural-context p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    .navigation-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4rem 0 2rem;
+      padding: 2rem 0;
+      border-top: 2px solid #e9ecef;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--batik-blue);
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--jakarta-red);
+      transform: translateX(5px);
+    }
+
+    .nav-link.prev:hover {
+      transform: translateX(-5px);
+    }
+
+    @media (max-width: 768px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .back-nav {
+        top: 1rem;
+        left: 1rem;
+      }
+
+      .language-toggle {
+        top: 1rem;
+        right: 1rem;
+      }
+
+      .hero-section {
+        height: 50vh;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .audio-control {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 100;
+      background: var(--batik-blue);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .audio-control:hover {
+      background: var(--gold);
+      transform: scale(1.1);
+    }
+
+    .audio-control.playing {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0.7); }
+      70% { box-shadow: 0 0 0 20px rgba(244, 162, 97, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0); }
+    }
+
+    .audio-prompt {
+      position: fixed;
+      bottom: 100px;
+      right: 2rem;
+      background: var(--batik-blue);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      z-index: 99;
+      animation: slideIn 0.5s ease forwards, bounce 1s ease-in-out 1s infinite;
+      max-width: 250px;
+      font-size: 0.9rem;
+    }
+
+    .audio-prompt::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      right: 30px;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid var(--batik-blue);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .audio-prompt.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-nav">← <span data-lang="back">Back</span></a>
+  
+  <button class="language-toggle" onclick="toggleLanguage()">
+    <span id="langToggle">🇮🇩 ID</span>
+  </button>
+
+  <button class="audio-control" id="audioToggle" title="Play Lounge Music">
+    🎵
+  </button>
+
+  <div class="audio-prompt" id="audioPrompt">
+    🍸 Click for smooth lounge vibes
+  </div>
+
+  <audio id="loungeAudio" loop preload="auto">
+    <source src="music/loungemusic.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <section class="hero-section">
+    <img src="images/drank.jpeg" alt="Bar Shelf Collection" class="hero-image">
+    <div class="hero-content">
+      <h1 class="hero-title" data-lang="hero-title">Bar Shelf Collection</h1>
+      <p class="hero-subtitle" data-lang="hero-subtitle">Spirits and bottles display</p>
+    </div>
+  </section>
+
+  <div class="content-wrapper">
+    <div class="detail-grid">
+      <div class="image-showcase">
+        <img src="images/drank.jpeg" alt="Bar Shelf Collection detail" class="main-image">
+        <div class="zoom-indicator" data-lang="zoom">🔍 Click to zoom</div>
+      </div>
+
+      <div class="detail-info animate-in">
+        <div class="detail-header">
+          <h2 class="detail-title" data-lang="title">Bar Shelf Collection</h2>
+          <p class="detail-origin" data-lang="origin">Jakarta Utara</p>
+        </div>
+
+        <div class="detail-story" data-lang="story">
+          A curated display of various spirits and bottles arranged on a traditional shelf. 
+          The collection includes international and local spirits, representing the diverse 
+          drinking culture found in Jakarta.
+        </div>
+
+        <div class="info-section">
+          <h3 data-lang="details">Collection Details</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label" data-lang="type">Type</div>
+              <div class="info-value" data-lang="type-value">Spirits & Liquor</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label" data-lang="display">Display Style</div>
+              <div class="info-value" data-lang="display-value">Traditional shelf arrangement</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label" data-lang="contents">Contents</div>
+              <div class="info-value" data-lang="contents-value">Mixed international and local brands</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label" data-lang="location">Location</div>
+              <div class="info-value" data-lang="location-value">Jakarta Utara residence</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cultural-context">
+      <h3 data-lang="cultural-title">About Indonesian Drinking Culture</h3>
+      <p data-lang="cultural-text">
+        Indonesia has a complex relationship with alcohol, influenced by religious diversity and cultural traditions. 
+        While the majority Muslim population generally abstains, Jakarta's cosmopolitan nature has created spaces 
+        where various drinking traditions coexist, from traditional arak and tuak to international spirits, 
+        reflecting the city's multicultural character.
+      </p>
+    </div>
+
+    <nav class="navigation-footer">
+      <a href="index.html" class="nav-link prev">
+        <span>←</span>
+        <span data-lang="nav-home">Home</span>
+      </a>
+      <a href="wayang.html" class="nav-link">
+        <span data-lang="nav-next">Next: Wayang Puppets</span>
+        <span>→</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    // Audio control
+    let audioPlaying = false;
+    const audioToggle = document.getElementById('audioToggle');
+    const loungeAudio = document.getElementById('loungeAudio');
+    const audioPrompt = document.getElementById('audioPrompt');
+    
+    // Set volume to a comfortable level
+    loungeAudio.volume = 0.5;
+    
+    function startMusic() {
+      loungeAudio.play().then(() => {
+        audioToggle.classList.add('playing');
+        audioToggle.innerHTML = '⏸';
+        audioToggle.title = 'Pause Music';
+        audioPlaying = true;
+        // Hide the prompt
+        audioPrompt.classList.add('hidden');
+      }).catch(error => {
+        console.log('Audio playback failed:', error);
+      });
+    }
+    
+    function stopMusic() {
+      loungeAudio.pause();
+      audioToggle.classList.remove('playing');
+      audioToggle.innerHTML = '🎵';
+      audioToggle.title = 'Play Lounge Music';
+      audioPlaying = false;
+    }
+    
+    // Only start music when explicitly clicking the button
+    audioToggle.addEventListener('click', function() {
+      if (!audioPlaying) {
+        startMusic();
+      } else {
+        stopMusic();
+      }
+    });
+    
+    // Make the prompt clickable too
+    audioPrompt.addEventListener('click', function() {
+      startMusic();
+    });
+    
+    // Hide prompt after 15 seconds
+    setTimeout(() => {
+      audioPrompt.classList.add('hidden');
+    }, 15000);
+    
+    // Fade in effect
+    loungeAudio.addEventListener('play', function() {
+      loungeAudio.volume = 0;
+      let fadeIn = setInterval(() => {
+        if (loungeAudio.volume < 0.5) {
+          loungeAudio.volume = Math.min(0.5, loungeAudio.volume + 0.05);
+        } else {
+          clearInterval(fadeIn);
+        }
+      }, 100);
+    });
+
+    // Language toggle
+    const translations = {
+      en: {
+        back: "Back",
+        "hero-title": "Bar Shelf Collection",
+        "hero-subtitle": "Spirits and bottles display",
+        zoom: "🔍 Click to zoom",
+        title: "Bar Shelf Collection",
+        origin: "Jakarta Utara",
+        story: "A curated display of various spirits and bottles arranged on a traditional shelf. The collection includes international and local spirits, representing the diverse drinking culture found in Jakarta.",
+        details: "Collection Details",
+        type: "Type",
+        "type-value": "Spirits & Liquor",
+        display: "Display Style",
+        "display-value": "Traditional shelf arrangement",
+        contents: "Contents",
+        "contents-value": "Mixed international and local brands",
+        location: "Location",
+        "location-value": "Jakarta Utara residence",
+        "cultural-title": "About Indonesian Drinking Culture",
+        "cultural-text": "Indonesia has a complex relationship with alcohol, influenced by religious diversity and cultural traditions. While the majority Muslim population generally abstains, Jakarta's cosmopolitan nature has created spaces where various drinking traditions coexist, from traditional arak and tuak to international spirits, reflecting the city's multicultural character.",
+        "nav-home": "Home",
+        "nav-next": "Next: Wayang Puppets"
+      },
+      id: {
+        back: "Kembali",
+        "hero-title": "Koleksi Rak Bar",
+        "hero-subtitle": "Pajangan minuman dan botol",
+        zoom: "🔍 Klik untuk zoom",
+        title: "Koleksi Rak Bar",
+        origin: "Jakarta Utara",
+        story: "Pajangan kurasi berbagai minuman dan botol yang diatur di rak tradisional. Koleksi ini mencakup minuman internasional dan lokal, mewakili budaya minum yang beragam di Jakarta.",
+        details: "Detail Koleksi",
+        type: "Jenis",
+        "type-value": "Minuman Keras & Liquor",
+        display: "Gaya Pajangan",
+        "display-value": "Susunan rak tradisional",
+        contents: "Isi",
+        "contents-value": "Campuran merek internasional dan lokal",
+        location: "Lokasi",
+        "location-value": "Kediaman Jakarta Utara",
+        "cultural-title": "Tentang Budaya Minum Indonesia",
+        "cultural-text": "Indonesia memiliki hubungan kompleks dengan alkohol, dipengaruhi oleh keberagaman agama dan tradisi budaya. Sementara mayoritas Muslim umumnya tidak minum, sifat kosmopolitan Jakarta telah menciptakan ruang di mana berbagai tradisi minum hidup berdampingan, dari arak dan tuak tradisional hingga minuman internasional, mencerminkan karakter multikultural kota.",
+        "nav-home": "Beranda",
+        "nav-next": "Selanjutnya: Wayang Kulit"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'id' : 'en';
+      document.getElementById('langToggle').textContent = currentLang === 'en' ? '🇮🇩 ID' : '🇬🇧 EN';
+      updateLanguage();
+    }
+
+    function updateLanguage() {
+      document.querySelectorAll('[data-lang]').forEach(element => {
+        const key = element.getAttribute('data-lang');
+        if (translations[currentLang][key]) {
+          element.textContent = translations[currentLang][key];
+        }
+      });
+    }
+
+    // Add zoom functionality
+    document.querySelector('.main-image').addEventListener('click', function() {
+      this.style.transform = this.style.transform === 'scale(1.5)' ? 'scale(1)' : 'scale(1.5)';
+      this.style.cursor = this.style.transform === 'scale(1.5)' ? 'zoom-out' : 'zoom-in';
+    });
+  </script>
+</body>
+</html>

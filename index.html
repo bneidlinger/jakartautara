@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hendri's Artifacts</title>
+  <meta name="description" content="A curated collection of cultural artifacts from Jakarta">
+  <style>
+    :root {
+      --jakarta-red: #e63946;
+      --batik-blue: #1d3557;
+      --gold: #f4a261;
+      --sage: #2a9d8f;
+      --cream: #f1faee;
+      --shadow: 0 20px 40px rgba(0,0,0,0.1);
+      --shadow-hover: 0 30px 60px rgba(0,0,0,0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: linear-gradient(135deg, var(--cream) 0%, #fff 50%, var(--cream) 100%);
+      min-height: 100vh;
+      color: var(--batik-blue);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(228,57,70,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(42,157,143,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 50% 20%, rgba(244,162,97,0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .language-toggle {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      z-index: 100;
+      background: white;
+      border: 2px solid var(--batik-blue);
+      padding: 0.7rem 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+      font-family: inherit;
+    }
+
+    .language-toggle:hover {
+      background: var(--batik-blue);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    header {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-decoration {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--jakarta-red), var(--gold), var(--sage));
+      border-radius: 2px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--jakarta-red), var(--batik-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      color: var(--sage);
+      font-style: italic;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeInUp 1s ease 0.5s forwards;
+    }
+
+    .location-badge {
+      display: inline-block;
+      background: var(--batik-blue);
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      opacity: 0;
+      animation: fadeInUp 1s ease 0.7s forwards;
+    }
+
+    .intro-text {
+      max-width: 700px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #495057;
+      position: relative;
+      z-index: 10;
+    }
+
+    .gallery-container {
+      max-width: 1400px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    .artifact-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+      position: relative;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .artifact-card:nth-child(1) { animation-delay: 0.2s; }
+    .artifact-card:nth-child(2) { animation-delay: 0.4s; }
+    .artifact-card:nth-child(3) { animation-delay: 0.6s; }
+
+    .artifact-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .artifact-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--jakarta-red), var(--gold), var(--sage));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .artifact-card:hover::before {
+      opacity: 1;
+    }
+
+    .image-container {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+    }
+
+    .artifact-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .artifact-card:hover .artifact-image {
+      transform: scale(1.1);
+    }
+
+    .artifact-number {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(29, 53, 87, 0.9);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      backdrop-filter: blur(10px);
+    }
+
+    .artifact-info {
+      padding: 2rem;
+    }
+
+    .artifact-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--batik-blue);
+    }
+
+    .artifact-origin {
+      color: var(--jakarta-red);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+
+    .artifact-description {
+      color: #6c757d;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .artifact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--sage);
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .artifact-link::after {
+      content: '→';
+      transition: transform 0.3s ease;
+    }
+
+    .artifact-link:hover {
+      color: var(--batik-blue);
+      gap: 1rem;
+    }
+
+    .artifact-link:hover::after {
+      transform: translateX(5px);
+    }
+
+    .journey-nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 4rem 0;
+      flex-wrap: wrap;
+    }
+
+    .journey-btn {
+      padding: 1rem 2rem;
+      background: white;
+      border: 2px solid var(--batik-blue);
+      border-radius: 30px;
+      color: var(--batik-blue);
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .journey-btn:hover {
+      background: var(--batik-blue);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .cultural-context {
+      background: linear-gradient(135deg, rgba(29, 53, 87, 0.05), rgba(42, 157, 143, 0.05));
+      border-radius: 20px;
+      padding: 3rem;
+      margin: 4rem 0;
+      text-align: center;
+    }
+
+    .cultural-context h2 {
+      color: var(--batik-blue);
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+    }
+
+    .cultural-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .cultural-item {
+      padding: 1.5rem;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .cultural-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .cultural-label {
+      font-weight: bold;
+      color: var(--batik-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .cultural-value {
+      color: #6c757d;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: var(--batik-blue);
+      color: white;
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-top: 6rem;
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(to bottom, transparent, var(--batik-blue));
+      pointer-events: none;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .cultural-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .language-toggle {
+        top: 1rem;
+        right: 1rem;
+      }
+    }
+
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--jakarta-red), var(--batik-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loading-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loading-text {
+      color: white;
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-text">Hendri's Artifacts</div>
+  </div>
+
+  <button class="language-toggle" onclick="toggleLanguage()">
+    <span id="langToggle">🇮🇩 ID</span>
+  </button>
+
+  <header>
+    <div class="header-decoration"></div>
+    <h1><span data-lang="title">Hendri's Artifacts</span></h1>
+    <p class="subtitle" data-lang="subtitle">Cultural pieces from Jakarta</p>
+    <span class="location-badge" data-lang="location">📍 Jakarta Utara</span>
+  </header>
+
+  <section class="intro-text">
+    <p data-lang="intro">
+      A personal collection of artifacts representing Jakarta's diverse cultural heritage 
+      and artistic traditions.
+    </p>
+  </section>
+
+  <section class="gallery-container">
+    <div class="gallery-grid">
+      <!-- Artifact 1: Bar Shelf -->
+      <article class="artifact-card" onclick="window.location.href='shelf.html'">
+        <div class="image-container">
+          <img src="images/drank.jpeg" alt="Antique bar shelf with bottles" class="artifact-image">
+          <div class="artifact-number">1</div>
+        </div>
+        <div class="artifact-info">
+          <h2 class="artifact-title" data-lang="shelf-title">Bar Shelf Collection</h2>
+          <p class="artifact-origin" data-lang="shelf-origin">Spirits & Bottles</p>
+          <p class="artifact-description" data-lang="shelf-desc">
+            A collection of various spirits and bottles displayed on a traditional shelf.
+          </p>
+          <a href="shelf.html" class="artifact-link" data-lang="explore">Explore this piece</a>
+        </div>
+      </article>
+
+      <!-- Artifact 2: Wayang -->
+      <article class="artifact-card" onclick="window.location.href='wayang.html'">
+        <div class="image-container">
+          <img src="images/kulit.jpeg" alt="Wayang kulit shadow puppets" class="artifact-image">
+          <div class="artifact-number">2</div>
+        </div>
+        <div class="artifact-info">
+          <h2 class="artifact-title" data-lang="wayang-title">Wayang Kulit Puppets</h2>
+          <p class="artifact-origin" data-lang="wayang-origin">Traditional Javanese Art</p>
+          <p class="artifact-description" data-lang="wayang-desc">
+            Traditional Indonesian shadow puppets (wayang kulit) alongside a painted wooden figure, 
+            representing centuries-old Javanese storytelling traditions.
+          </p>
+          <a href="wayang.html" class="artifact-link" data-lang="explore">Explore this piece</a>
+        </div>
+      </article>
+
+      <!-- Artifact 3: Nativity -->
+      <article class="artifact-card" onclick="window.location.href='nativity.html'">
+        <div class="image-container">
+          <img src="images/nativity.jpeg" alt="Nativity scene with ceramics" class="artifact-image">
+          <div class="artifact-number">3</div>
+        </div>
+        <div class="artifact-info">
+          <h2 class="artifact-title" data-lang="nativity-title">Nativity & Ceramics</h2>
+          <p class="artifact-origin" data-lang="nativity-origin">Mixed Collection</p>
+          <p class="artifact-description" data-lang="nativity-desc">
+            A nativity scene displayed alongside miniature ceramic tea sets and carved pieces.
+          </p>
+          <a href="nativity.html" class="artifact-link" data-lang="explore">Explore this piece</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="cultural-context">
+      <h2 data-lang="context-title">About the Collection</h2>
+      <div class="cultural-grid">
+        <div class="cultural-item">
+          <div class="cultural-icon">🏙️</div>
+          <div class="cultural-label" data-lang="jakarta-label">Location</div>
+          <div class="cultural-value" data-lang="jakarta-value">Jakarta Utara</div>
+        </div>
+        <div class="cultural-item">
+          <div class="cultural-icon">🎨</div>
+          <div class="cultural-label" data-lang="culture-label">Type</div>
+          <div class="cultural-value" data-lang="culture-value">Cultural Artifacts</div>
+        </div>
+        <div class="cultural-item">
+          <div class="cultural-icon">📦</div>
+          <div class="cultural-label" data-lang="items-label">Items</div>
+          <div class="cultural-value" data-lang="items-value">3 Collections</div>
+        </div>
+        <div class="cultural-item">
+          <div class="cultural-icon">🇮🇩</div>
+          <div class="cultural-label" data-lang="origin-label">Origin</div>
+          <div class="cultural-value" data-lang="origin-value">Indonesia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h3 data-lang="footer-title">Hendri's Artifacts</h3>
+    <p data-lang="footer-desc">Jakarta Utara Collection</p>
+    <div class="footer-links">
+      <a href="https://github.com/bneidlinger" target="_blank">GitHub</a>
+      <a href="#" onclick="scrollToTop()" data-lang="back-top">Back to Top</a>
+    </div>
+    <p style="margin-top: 2rem; opacity: 0.8;">© 2025</p>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Hendri's Artifacts",
+        subtitle: "Cultural pieces from Jakarta",
+        location: "📍 Jakarta Utara",
+        intro: "A personal collection of artifacts representing Jakarta's diverse cultural heritage and artistic traditions.",
+        "shelf-title": "Bar Shelf Collection",
+        "shelf-origin": "Spirits & Bottles",
+        "shelf-desc": "A collection of various spirits and bottles displayed on a traditional shelf.",
+        "wayang-title": "Wayang Kulit Puppets",
+        "wayang-origin": "Traditional Javanese Art",
+        "wayang-desc": "Traditional Indonesian shadow puppets (wayang kulit) alongside a painted wooden figure, representing centuries-old Javanese storytelling traditions.",
+        "nativity-title": "Nativity & Ceramics",
+        "nativity-origin": "Mixed Collection",
+        "nativity-desc": "A nativity scene displayed alongside miniature ceramic tea sets and carved pieces.",
+        explore: "View details",
+        "context-title": "About the Collection",
+        "jakarta-label": "Location",
+        "jakarta-value": "Jakarta Utara",
+        "culture-label": "Type",
+        "culture-value": "Cultural Artifacts",
+        "items-label": "Items",
+        "items-value": "3 Collections",
+        "origin-label": "Origin",
+        "origin-value": "Indonesia",
+        "footer-title": "Hendri's Artifacts",
+        "footer-desc": "Jakarta Utara Collection",
+        "back-top": "Back to Top"
+      },
+      id: {
+        title: "Artefak Hendri",
+        subtitle: "Koleksi budaya dari Jakarta",
+        location: "📍 Jakarta Utara",
+        intro: "Koleksi pribadi artefak yang mewakili warisan budaya Jakarta yang beragam dan tradisi artistik.",
+        "shelf-title": "Koleksi Rak Bar",
+        "shelf-origin": "Minuman & Botol",
+        "shelf-desc": "Koleksi berbagai minuman dan botol yang dipajang di rak tradisional.",
+        "wayang-title": "Wayang Kulit",
+        "wayang-origin": "Seni Tradisional Jawa",
+        "wayang-desc": "Wayang kulit tradisional Indonesia bersama figur kayu yang dicat, mewakili tradisi bercerita Jawa berabad-abad.",
+        "nativity-title": "Nativity & Keramik",
+        "nativity-origin": "Koleksi Campuran",
+        "nativity-desc": "Adegan kelahiran yang dipajang bersama set teh keramik miniatur dan potongan ukiran.",
+        explore: "Lihat detail",
+        "context-title": "Tentang Koleksi",
+        "jakarta-label": "Lokasi",
+        "jakarta-value": "Jakarta Utara",
+        "culture-label": "Jenis",
+        "culture-value": "Artefak Budaya",
+        "items-label": "Item",
+        "items-value": "3 Koleksi",
+        "origin-label": "Asal",
+        "origin-value": "Indonesia",
+        "footer-title": "Artefak Hendri",
+        "footer-desc": "Koleksi Jakarta Utara",
+        "back-top": "Kembali ke Atas"
+      }
+    };
+
+    let currentLang = 'en';
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loadingOverlay').classList.add('hidden');
+      }, 1500);
+    });
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'id' : 'en';
+      document.getElementById('langToggle').textContent = currentLang === 'en' ? '🇮🇩 ID' : '🇬🇧 EN';
+      updateLanguage();
+    }
+
+    function updateLanguage() {
+      document.querySelectorAll('[data-lang]').forEach(element => {
+        const key = element.getAttribute('data-lang');
+        if (translations[currentLang][key]) {
+          element.textContent = translations[currentLang][key];
+        }
+      });
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Add parallax effect on scroll
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const parallax = document.querySelector('header');
+      if (parallax) {
+        parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+      }
+    });
+  </script>
+</body>
+</html>
